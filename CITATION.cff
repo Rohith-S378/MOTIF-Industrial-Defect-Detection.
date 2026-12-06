@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "MOTIF-Industrial-Defect-Detection"
+message: "If you use this repository, please cite the repository and the relevant dataset papers."
+type: software
+authors:
+  - name: "team RSSR"
+repository-code: ""
+contact:
+  - name: "team RSSR"
+    email: "sigmarohith2008@gmail.com"
+license: MIT
+date-released: "2026-12-06"
+keywords:
+  - industrial defect detection
+  - YOLO
+  - CSDD
+  - NEU-DET
+  - THERNESS
+  - multimodal fusion
+  - gated cross-attention

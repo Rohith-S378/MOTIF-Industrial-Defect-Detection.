@@ -1,0 +1,52 @@
+# Local environments
+.venv/
+venv/
+env/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Kaggle and local caches
+.kaggle/
+kaggle.json
+*.cache
+wandb/
+
+# Raw or large research data
+*.flac
+*.avi
+*.mp4
+*.npy
+*.zip
+
+# Dataset roots
+CSDD/CSDD_yolo_sliced/
+NEU-DET/results/neu_yolo/
+
+# Large THERNESS audit media and derived numerical caches
+AV-therness/**/*.jpg
+AV-therness/**/*.png
+AV-therness/**/*.npy
+AV-therness/**/*.pt
+AV-therness/**/*.cache
+
+# THERNESS media and feature caches
+AV-therness/**/feature_cache/
+AV-therness/**/*.npy
+
+# Keep small result artifacts, but ignore local binary checkpoints by default
+*.pt
+
+# Keep proposal PDFs only under docs/proposals
+/STIRS_2026_Proposal_SSN_Template_Completed.pdf
+/STIRS_2026_Proposal.pdf
+/STIRS_2026_Proposal (1).pdf
+/DOC-20260711-WA0005..pdf
+/docs/proposals/STIRS_2026_Proposal_SSN_Template_Completed.pdf
+
+# Operating-system files
+.DS_Store
+Thumbs.db
