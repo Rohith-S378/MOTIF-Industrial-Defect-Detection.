@@ -1,0 +1,3 @@
+seed,outer_fold,modality,spearman_rho
+42,1,audio,-0.9411821050090529
+42,1,video,0.9861111111111108

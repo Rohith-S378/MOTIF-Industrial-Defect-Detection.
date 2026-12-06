@@ -1,0 +1,7 @@
+arm,trainable_parameters
+audio_only,224007
+video_only,218856
+concat,441961
+ca,706921
+gca,739947
+ragca,757101

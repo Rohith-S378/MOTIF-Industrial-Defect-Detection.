@@ -1,0 +1,7 @@
+arm,logits_shape,audio_encoder_gradient,video_encoder_gradient,auxiliary_keys
+audio_only,"(1, 6)",True,True,
+video_only,"(1, 6)",True,True,
+concat,"(1, 6)",True,True,
+ca,"(1, 6)",True,True,"audio_attention_confidence,video_attention_confidence"
+gca,"(1, 6)",True,True,"audio_gate,video_gate"
+ragca,"(1, 6)",True,True,"audio_attention_confidence,audio_attention_peak_concentration,audio_gate,audio_reliability,video_attention_confidence,video_attention_peak_concentration,video_gate,video_reliability"

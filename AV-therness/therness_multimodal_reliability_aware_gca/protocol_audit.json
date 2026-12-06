@@ -1,0 +1,103 @@
+{
+  "run_mode": "pilot",
+  "seeds": [
+    42
+  ],
+  "folds_run": [
+    1
+  ],
+  "n_recordings": 1410,
+  "n_configuration_groups": 111,
+  "classes": [
+    "00",
+    "01",
+    "02",
+    "07",
+    "08",
+    "11"
+  ],
+  "outer_group_disjoint": true,
+  "inner_group_disjoint_all_folds_preflight": true,
+  "actual_inner_group_splits_disjoint": true,
+  "classifier_inputs": [
+    "FLAC-derived Log-Mel features",
+    "AVI-derived grayscale frames"
+  ],
+  "sensor_csv_used": false,
+  "experimental_arms": [
+    "audio_only",
+    "video_only",
+    "concat",
+    "ca",
+    "gca",
+    "ragca"
+  ],
+  "audio_normalization": "fit only on inner-train for epoch selection; refit on full outer-train for final fold model",
+  "video_normalization": "fixed uint8-to-[0,1] scaling; BatchNorm updated only on training batches",
+  "outer_validation_used_for_gradient_updates": false,
+  "outer_validation_used_for_normalization": false,
+  "training_modality_augment_probability_per_modality": 0.35,
+  "training_augmentations_applied_to_all_arms": true,
+  "ra_gca_reliability_supervision": "MSE predicted modality reliability vs quality target derived from known synthetic training corruption severity",
+  "ra_gca_reliability_targets_passed_to_model": false,
+  "ra_gca_gate_inputs": [
+    "query tokens",
+    "cross-attention message",
+    "query-modality reliability",
+    "source-modality reliability",
+    "attention confidence from normalized entropy",
+    "peak concentration from attention weights"
+  ],
+  "reliability_loss_weight": 0.2,
+  "robustness_evaluation_enabled": true,
+  "robustness_scenarios": [
+    {
+      "name": "audio_noise_20",
+      "kind": "audio_noise",
+      "severity": 0.2
+    },
+    {
+      "name": "audio_noise_40",
+      "kind": "audio_noise",
+      "severity": 0.4
+    },
+    {
+      "name": "audio_noise_60",
+      "kind": "audio_noise",
+      "severity": 0.6
+    },
+    {
+      "name": "audio_time_mask_30",
+      "kind": "audio_time_mask",
+      "severity": 0.3
+    },
+    {
+      "name": "video_blur_30",
+      "kind": "video_blur",
+      "severity": 0.3
+    },
+    {
+      "name": "video_frame_drop_15",
+      "kind": "video_frame_drop",
+      "severity": 0.15
+    },
+    {
+      "name": "video_frame_drop_30",
+      "kind": "video_frame_drop",
+      "severity": 0.3
+    },
+    {
+      "name": "video_frame_drop_45",
+      "kind": "video_frame_drop",
+      "severity": 0.45
+    },
+    {
+      "name": "both_degraded_30",
+      "kind": "both_degraded",
+      "severity": 0.3
+    }
+  ],
+  "temporal_alignment_claim": "clip-relative tokens; precise audio/video synchronization not established",
+  "shared_initialization": "same fold/seed modality encoder and pooling weights across arms; common cross-attention initialization shared by CA, vanilla GCA, and RA-GCA",
+  "fusion_gain_interpretation": "paired predictive performance deltas and sample-level rescues/regressions; not causal modality attribution"
+}
