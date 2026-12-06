@@ -32,10 +32,24 @@ AV-therness/**/*.png
 AV-therness/**/*.npy
 AV-therness/**/*.pt
 AV-therness/**/*.cache
+AV-therness/__results___files/
 
 # THERNESS media and feature caches
 AV-therness/**/feature_cache/
 AV-therness/**/*.npy
+
+# Per-recording audit tables contain dataset identifiers and local paths
+AV-therness/video_csv_two_boundary_audit/*.csv
+AV-therness/therness_multimodal_reliability_aware_gca/actual_inner_group_splits.csv
+AV-therness/therness_multimodal_reliability_aware_gca/feature_cache_manifest.csv
+AV-therness/therness_multimodal_reliability_aware_gca/heldout_predictions.csv
+AV-therness/therness_multimodal_reliability_aware_gca/media_pair_audit.csv
+AV-therness/therness_multimodal_reliability_aware_gca/sample_level_fusion_complementarity.csv
+
+# Generated detector previews contain source dataset imagery
+CSDD/quadrant-1824/quadrant_1824_run/*.jpg
+NEU-DET/results/**/*.jpg
+NEU-DET/results/**/*.png
 
 # Keep small result artifacts, but ignore local binary checkpoints by default
 *.pt
