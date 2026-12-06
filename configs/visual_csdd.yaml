@@ -1,0 +1,41 @@
+stage: 1
+dataset: CSDD
+task: detect
+platform: kaggle
+
+kaggle:
+  accelerator: T4
+  gpu_devices: "0,1"
+  environment: official Kaggle Linux
+  data_source: "/kaggle/input/datasets/r0onzz/csdd-yolo-sliced/CSDD_yolo_sliced"
+
+model:
+  family: ultralytics
+  checkpoint: "quadrant_1824_run/weights/last.pt"
+  resume: true
+
+training:
+  epochs: 100
+  batch: 8
+  imgsz: 1824
+  seed: 42
+  deterministic: true
+  patience: 20
+  amp: true
+  workers: 4
+  close_mosaic: 10
+
+classes:
+  0: Scratch
+  1: Spot
+  2: Rust
+
+data:
+  train: images/train
+  val: images/val
+  test: images/test
+
+provenance:
+  ultralytics_version: "8.4.136"
+  python_version: "3.12.13"
+  pytorch_version: "2.10.0+cu128"

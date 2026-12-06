@@ -1,0 +1,7 @@
+# NEU-DET Kaggle run
+# Tested Ultralytics package recorded in the notebook output.
+ultralytics==8.4.142
+numpy
+Pillow
+opencv-python
+pyyaml

@@ -1,0 +1,6 @@
+# Shared requirements for CSDD and NEU-DET Kaggle evaluation
+numpy
+Pillow
+opencv-python
+pyyaml
+ultralytics>=8.4.136

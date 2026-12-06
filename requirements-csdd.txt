@@ -1,0 +1,7 @@
+# CSDD Kaggle run
+# Tested Ultralytics package recorded in the notebook output.
+ultralytics==8.4.136
+numpy
+Pillow
+opencv-python
+scikit-image

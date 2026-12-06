@@ -1,0 +1,48 @@
+stage: 1
+dataset: NEU-DET
+task: detect
+platform: kaggle
+
+kaggle:
+  accelerator: T4
+  gpu_devices: "0,1"
+  environment: official Kaggle Linux
+  data_source: "/kaggle/input/datasets/r0onzz/neu-det"
+
+model:
+  family: ultralytics
+  base_model: yolov8n.pt
+  resume: false
+
+training:
+  epochs: 150
+  batch: 64
+  imgsz: 640
+  seed: 42
+  deterministic: true
+  patience: 30
+  amp: true
+  workers: 8
+
+preparation:
+  test_source: "Validation_Images and Validation_Annotations"
+  remaining_split: "85% train, 15% validation"
+  split_seed: 42
+
+classes:
+  0: crazing
+  1: inclusion
+  2: patches
+  3: pitted_surface
+  4: rolled-in_scale
+  5: scratches
+
+data:
+  train: images/train
+  val: images/val
+  test: images/test
+
+provenance:
+  ultralytics_version: "8.4.142"
+  python_version: "3.12.13"
+  pytorch_version: "2.10.0+cu128"

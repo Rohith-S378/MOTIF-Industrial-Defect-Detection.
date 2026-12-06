@@ -1,0 +1,63 @@
+stage: 2
+dataset: THERNESS
+platform: kaggle
+run_mode: pilot
+
+cohort:
+  recordings: 1410
+  configuration_groups: 111
+  classes:
+    - "00"
+    - "01"
+    - "02"
+    - "07"
+    - "08"
+    - "11"
+  completed_seeds:
+    - 42
+  completed_outer_folds:
+    - 1
+
+data:
+  audio_format: FLAC
+  video_format: AVI
+  sensor_csv_classifier_input: false
+
+preprocessing:
+  audio:
+    sample_rate: 16000
+    mel_bins: 96
+    fft_size: 1024
+    hop_length: 256
+    frequency_min: 20
+    frequency_max: 8000
+    temporal_tokens: 96
+  video:
+    frames: 96
+    height: 96
+    width: 154
+    color: grayscale
+    scaling: "uint8 / 255"
+
+arms:
+  - audio_only
+  - video_only
+  - concat
+  - ca
+  - gca
+  - ragca
+
+training:
+  batch_size: 8
+  max_epochs: 12
+  patience: 3
+  learning_rate: 0.0003
+  weight_decay: 0.0001
+  reliability_loss_weight: 0.20
+  modality_augmentation_probability: 0.35
+
+limitations:
+  - "One seed and one outer fold only."
+  - "RA-GCA reliability tracking is not verified."
+  - "Clip-relative audio/video tokens do not establish precise synchronization."
+  - "Five-fold and multi-seed studies are not yet complete."

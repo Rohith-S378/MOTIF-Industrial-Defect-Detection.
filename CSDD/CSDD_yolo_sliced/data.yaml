@@ -1,0 +1,7 @@
+path: /kaggle/input/datasets/r0onzz/csdd-yolo-sliced/CSDD_yolo_sliced
+train: images/train
+val: images/val
+test: images/test
+
+nc: 3
+names: ['Scratch', 'Spot', 'Rust']
