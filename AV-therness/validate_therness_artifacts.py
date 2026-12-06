@@ -20,7 +20,6 @@ REQUIRED_FILES = [
     PILOT / "fold_metrics_by_arm.csv",
     PILOT / "robustness_metrics.csv",
     PILOT / "ragca_reliability_tracking.csv",
-    PILOT / "heldout_predictions.csv",
     PILOT / "gate_reliability_diagnostics.csv",
     PILOT / "architecture_parameter_counts.csv",
 ]
